@@ -1,14 +1,12 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
   BadgeCheckIcon,
   KeyRoundIcon,
   LayoutTemplateIcon,
   MessagesSquareIcon,
   RefreshCwIcon,
-  SendIcon,
   SparklesIcon,
 } from "lucide-react"
 
@@ -16,14 +14,13 @@ import { SiteFooter } from "@/components/site-footer"
 import {
   TEMPLATE_DEMO_URL,
   TEMPLATE_PREVIEW_IMAGE,
-  formatToman,
-  getTemplatePrice,
+  TEMPLATE_REPO_URL,
 } from "@/lib/template"
 
 export const metadata: Metadata = {
   title: "Templates - PersianLabs/ui",
   description:
-    "Premium Persian templates built with PersianLabs/ui - RTL-first, production-ready. Velin is live now: try the demo, buy once, get lifetime updates.",
+    "Persian templates built with PersianLabs/ui - RTL-first, production-ready. Velin is free and open source: clone the repo, fork it, and ship your own dashboard.",
 }
 
 const FEATURES = [
@@ -39,28 +36,26 @@ const INSPIRED_BY = [
 
 const STEPS = [
   {
-    icon: SendIcon,
-    title: "Buy over Telegram",
+    icon: ArrowUpRightIcon,
+    title: "Get it on GitHub",
     description:
-      "Tap buy and complete your purchase over Telegram - fast, direct, no middlemen.",
+      "Clone the repo and run it locally - free, with no purchase or invite needed.",
   },
   {
     icon: KeyRoundIcon,
-    title: "Get the code your way",
+    title: "Fork it and make it yours",
     description:
-      "You're invited to the private GitHub repo with lifetime read-only access - or just ask for the source file instead.",
+      "The full source is public: reshape the dashboard, pages, and components for your own product.",
   },
   {
     icon: RefreshCwIcon,
-    title: "Ship with lifetime updates",
+    title: "Pull updates and contribute",
     description:
-      "Pull every future improvement, and open issues any time to request fixes.",
+      "Keep pulling improvements, and open issues or pull requests any time.",
   },
 ]
 
-export default async function TemplatesPage() {
-  const price = await getTemplatePrice()
-
+export default function TemplatesPage() {
   return (
     <div className="flex min-h-full flex-col">
       <div className="mx-auto w-full max-w-5xl px-6 py-16 lg:px-8 lg:py-20">
@@ -68,15 +63,15 @@ export default async function TemplatesPage() {
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
             <SparklesIcon className="size-3.5 text-primary" />
-            First premium template is live
+            Velin is now free and open source
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Templates
           </h1>
           <p className="mt-3 text-base leading-relaxed text-balance text-muted-foreground">
             Production-ready starters built with PersianLabs/ui - RTL-first,
-            Persian typography, no vendored CSS. Buy once, own the code, receive
-            updates forever.
+            Persian typography, no vendored CSS. Velin is free: clone it, fork
+            it, ship it.
           </p>
         </div>
 
@@ -102,9 +97,9 @@ export default async function TemplatesPage() {
                   <h2 className="text-xl font-semibold tracking-tight">
                     Velin
                   </h2>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
                     <BadgeCheckIcon className="size-3.5" />
-                    Premium
+                    Free
                   </span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -175,7 +170,7 @@ export default async function TemplatesPage() {
               </div>
             </div>
 
-            {/* Below both: inspired + purchase */}
+            {/* Below both: inspired + repository */}
             <div className="grid gap-4 border-t border-border/60 md:grid-cols-2">
               <div className="flex flex-col justify-center rounded-xl p-5">
                 <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
@@ -203,37 +198,32 @@ export default async function TemplatesPage() {
               <div className="bg-muted/60 p-5">
                 <div className="flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-xs text-muted-foreground">
-                      One-time payment
-                    </p>
+                    <p className="text-xs text-muted-foreground">Open source</p>
                     <p className="mt-1 flex items-baseline gap-2">
-                      <span className="text-2xl font-bold tracking-tight tabular-nums">
-                        {formatToman(price.salePrice)}
+                      <span className="text-2xl font-bold tracking-tight">
+                        Free
                       </span>
                       <span className="text-sm text-muted-foreground">
-                        Toman
+                        forever
                       </span>
                     </p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      <span className="tabular-nums line-through">
-                        {formatToman(price.basePrice)}
-                      </span>{" "}
-                      Toman
+                      Full source on GitHub
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-600 tabular-nums dark:bg-emerald-500/15 dark:text-emerald-400">
-                    −{price.offPercentage}%
+                    Open source
                   </span>
                 </div>
 
                 <a
-                  href={price.buyUrl}
+                  href={TEMPLATE_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                 >
-                  Buy on Telegram
-                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
+                  View on GitHub
+                  <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
                   href={TEMPLATE_DEMO_URL}
@@ -245,8 +235,7 @@ export default async function TemplatesPage() {
                   <ArrowUpRightIcon className="size-4" />
                 </a>
                 <p className="mt-2.5 text-center text-xs leading-relaxed text-muted-foreground">
-                  After payment you&apos;re invited to the private GitHub repo -
-                  or just ask for the source file.
+                  Free and open source - clone it or fork it on GitHub.
                 </p>
               </div>
             </div>
@@ -261,8 +250,8 @@ export default async function TemplatesPage() {
               More templates are on the way
             </h2>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Free starters and new premium drops will land here. Velin is the
-              first - the list grows from here.
+              Free starters and new drops will land here. Velin is the first -
+              the list grows from here.
             </p>
           </div>
         </div>
@@ -270,10 +259,10 @@ export default async function TemplatesPage() {
         {/* How it works */}
         <div className="mt-14">
           <h2 className="text-lg font-semibold tracking-tight">
-            How paid templates work
+            How templates work
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Public or private - you stay in control after you buy.
+            Free and open source - the code is yours from day one.
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {STEPS.map((step) => (
