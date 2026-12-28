@@ -17,8 +17,10 @@ export interface PersianSlugOptions {
 
 const arabicToPersianCharacters: Record<string, string> = {
   ي: "ی",
+  ى: "ی",
   ك: "ک",
   ة: "ه",
+  ۀ: "ه",
   ؤ: "و",
   إ: "ا",
   أ: "ا",
@@ -28,7 +30,7 @@ const arabicToPersianCharacters: Record<string, string> = {
 /** Normalizes Arabic-form characters that commonly leak into Persian text (ي → ی, ك → ک, ...) to their correct Persian Unicode forms. */
 function normalizePersianCharacters(value: string): string {
   return value.replace(
-    /[يكةؤإأٱ]/g,
+    /[يىكةۀؤإأٱ]/g,
     (char) => arabicToPersianCharacters[char] ?? char
   )
 }
@@ -82,7 +84,7 @@ function escapeForRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
-const PERSIAN_LETTERS = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی"
+const PERSIAN_LETTERS = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئء"
 const PERSIAN_DIGITS = "۰-۹٠-٩"
 
 /**
@@ -115,6 +117,9 @@ const PERSIAN_DIGITS = "۰-۹٠-٩"
  * @example
  * toPersianSlug("  چطور   کیک، بپزیم؟!  ")
  * // "چطور-کیک-بپزیم"
+ * @example
+ * toPersianSlug("مسئول جزء")
+ * // "مسئول-جزء"
  * @example
  * toPersianSlug("سلام دنیا", { transliterate: true })
  * // "slam-dnya"
