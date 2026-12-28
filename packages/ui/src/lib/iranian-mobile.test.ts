@@ -26,6 +26,20 @@ describe("normalizeIranPhone", () => {
     expect(normalizeIranPhone(raw)).toBe("09121234567")
   })
 
+  it.each([
+    ["bidi embedding marks", "\u202A+98 912 123 4567\u202C"],
+    ["a left-to-right mark", "\u200E+989121234567"],
+    ["bidi isolates", "\u2066+98 912 123 4567\u2069"],
+    ["a leading mark without +", "\u200E9121234567"],
+    ["en dashes", "+98\u2013912\u2013123\u20134567"],
+    ["non-breaking hyphens", "0098\u2011912\u2011123\u20114567"],
+    ["a tel: link", "tel:+989121234567"],
+    ["a (0) trunk prefix", "+98 (0) 912 123 4567"],
+  ])("normalizes a number pasted with %s", (_, raw) => {
+    expect(normalizeIranPhone(raw)).toBe("09121234567")
+    expect(isValidIranPhone(raw)).toBe(true)
+  })
+
   it("falls back to cleaned numeric digits when shaping is impossible", () => {
     expect(normalizeIranPhone("12345")).toBe("12345")
     expect(normalizeIranPhone("abc")).toBe("")
