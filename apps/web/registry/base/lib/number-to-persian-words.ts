@@ -61,7 +61,7 @@ const FRACTION_ORDINALS = [
   "صدم",
   "هزارم",
   "ده\u200cهزارم",
-  "صدم\u200cهزارم",
+  "صدهزارم",
   "میلیونوم",
   "ده\u200cمیلیونوم",
   "صدمیلیونوم",
@@ -178,6 +178,8 @@ function parseValue(value: number | string): ParsedNumber {
   const raw = normalizePersianDigits(String(value))
     // Thousands separators: Arabic ٬, comma, apostrophe, underscore, spaces.
     .replace(/[\u066C,'_ \u00A0]/g, "")
+    // Persian decimal separator ٫.
+    .replace(/\u066B/g, ".")
     .replace(/^\+/, "")
 
   if (!/\d/.test(raw)) {
@@ -228,7 +230,9 @@ export function numberToPersianWords(
 
   const { negative } = parsed
   let integer = parsed.integer
-  const significantFraction = parsed.fraction.replace(/0+$/, "")
+  const significantFraction = parsed.fraction
+    .slice(0, NUMBER_WORDS_LIMITS.decimalDigits)
+    .replace(/0+$/, "")
   let suffix = options?.suffix?.trim()
 
   if (options?.rialToToman && !significantFraction && /0$/.test(integer)) {
@@ -250,12 +254,8 @@ export function numberToPersianWords(
   let fractionWords = ""
 
   if (significantFraction.length > 0) {
-    const capped = significantFraction.slice(
-      0,
-      NUMBER_WORDS_LIMITS.decimalDigits
-    )
-    const words = integerToWords(capped) ?? ""
-    fractionWords = `${DECIMAL_MARKER}${words} ${FRACTION_ORDINALS[capped.length]!}`
+    const words = integerToWords(significantFraction) ?? ""
+    fractionWords = `${DECIMAL_MARKER}${words} ${FRACTION_ORDINALS[significantFraction.length]!}`
   }
 
   if (integerWords === "" && fractionWords === "") {
