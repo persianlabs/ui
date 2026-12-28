@@ -97,6 +97,25 @@ describe("numberToPersianWords", () => {
     expect(numberToPersianWords(3.14)).toBe("سه ممیز چهارده صدم")
   })
 
+  it("reads the Persian decimal separator", () => {
+    expect(numberToPersianWords("۱۲٫۵")).toBe("دوازده ممیز پنج دهم")
+    expect(numberToPersianWords("٫۵")).toBe("صفر ممیز پنج دهم")
+    expect(numberToPersianWords("-۱٬۲۳۴٫۵۶")).toBe(
+      "منفی یک هزار و دویست و سی و چهار ممیز پنجاه و شش صدم"
+    )
+    expect(numberToPersianWords("۱۰٫۰", { rialToToman: true })).toBe("یک تومان")
+  })
+
+  it("names the fifth decimal place صدهزارم", () => {
+    expect(numberToPersianWords("0.00005")).toBe("صفر ممیز پنج صدهزارم")
+  })
+
+  it("drops a fraction that is zero at the supported precision", () => {
+    expect(numberToPersianWords("0.0000000001")).toBe("صفر")
+    expect(numberToPersianWords("1.0000000001")).toBe("یک")
+    expect(numberToPersianWords("-1.5000000001")).toBe("منفی یک ممیز پنج دهم")
+  })
+
   it("trims trailing zeros in the fraction", () => {
     expect(numberToPersianWords("2.50")).toBe("دو ممیز پنج دهم")
     expect(numberToPersianWords("2.500")).toBe("دو ممیز پنج دهم")
@@ -112,7 +131,7 @@ describe("numberToPersianWords", () => {
         "صدم",
         "هزارم",
         "ده\u200cهزارم",
-        "صدم\u200cهزارم",
+        "صدهزارم",
         "میلیونوم",
         "ده\u200cمیلیونوم",
         "صدمیلیونوم",
