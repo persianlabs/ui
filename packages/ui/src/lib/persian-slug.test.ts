@@ -49,6 +49,23 @@ describe("toPersianSlug", () => {
     )
   })
 
+  it.each([
+    ["مسئول فروش", "مسئول-فروش"],
+    ["رئیس جمهور", "رئیس-جمهور"],
+    ["ویدئو تئاتر", "ویدئو-تئاتر"],
+    ["جزء", "جزء"],
+    ["سوء تفاهم", "سوء-تفاهم"],
+  ])("keeps the hamza letters ئ and ء: %s → %s", (input, expected) => {
+    expect(toPersianSlug(input)).toBe(expected)
+  })
+
+  it("folds ى and ۀ instead of dropping them", () => {
+    expect(toPersianSlug("موسى")).toBe("موسی")
+    expect(toPersianSlug("خانۀ ما")).toBe("خانه-ما")
+    expect(toLatinSlug("موسى")).toBe("mvsy")
+    expect(toLatinSlug("خانۀ ما")).toBe("khanh-ma")
+  })
+
   it("is idempotent for already-slugified input", () => {
     const slug = toPersianSlug("راهنمای خرید گوشی موبایل")
     expect(toPersianSlug(slug)).toBe(slug)
